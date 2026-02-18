@@ -1,0 +1,8 @@
+#!/bin/bash
+# Source this to set up the dev environment
+# Usage: source sourceme
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+cd "$SCRIPT_DIR"
+uv venv .venv 2>/dev/null
+source .venv/bin/activate
+uv pip install -e ".[dev]"
